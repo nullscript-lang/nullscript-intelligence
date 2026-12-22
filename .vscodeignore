@@ -4,6 +4,9 @@ tsconfig.json
 *.ts
 !out/**/*.js
 
+package-lock.json
+**/*.map
+
 # Build and development files
 .vscode/**
 .vscode-test/**

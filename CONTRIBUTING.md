@@ -68,7 +68,11 @@ vscode-extension/
 
 ### Key Files Explained
 
-- **`src/extension.ts`**: Contains the main extension logic including completion and hover providers
+- **`src/extension.ts`**: Registers the completion and hover providers
+- **`src/completion.ts`**, **`src/hover.ts`**: The providers
+- **`src/context.ts`**: Works out what the cursor is on; has no VS Code dependency so it can be unit tested
+- **`src/snippets.ts`**: Completion snippets
+- **`test/fixtures/keywords.json`**: Output of `nsc keywords --format json`; tests compare it with `src/keywords.ts`
 - **`src/keywords.ts`**: Defines all NullScript keywords with their JavaScript equivalents, descriptions, and examples
 - **`src/interface.ts`**: TypeScript interfaces for type safety
 - **`package.json`**: Extension manifest defining activation events, contributions, and metadata

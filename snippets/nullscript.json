@@ -12,7 +12,7 @@
   "NullScript Async Function": {
     "prefix": "later",
     "body": [
-      "later run ${1:functionName}(${2:params}) {",
+      "run later ${1:functionName}(${2:params}) {",
       "    ${3:// async function body}",
       "    return hold ${4:promise};",
       "}"
@@ -48,7 +48,7 @@
   "NullScript For Loop": {
     "prefix": "since",
     "body": [
-      "since (let ${1:i} = 0; ${1:i} < ${2:length}; ${1:i}++) {",
+      "since (let ${1:i} = 0; ${1:i} less ${2:length}; ${1:i}++) {",
       "    ${3:// loop body}",
       "}"
     ],

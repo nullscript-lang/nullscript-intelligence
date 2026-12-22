@@ -10,9 +10,7 @@
   },
   "categories": [
     "Programming Languages",
-    "Language Packs",
-    "Snippets",
-    "Linters"
+    "Snippets"
   ],
   "keywords": [
     "nullscript",
@@ -23,17 +21,12 @@
     "intellisense",
     "hover",
     "documentation",
-    "error-detection",
     "language-support",
-    "syntax-highlighting",
-    "transpiler",
-    "compiler",
-    "language-server"
+    "syntax-highlighting"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/nullscript-lang/nullscript-intelligence.git",
-    "directory": "vscode-extension"
+    "url": "https://github.com/nullscript-lang/nullscript-intelligence.git"
   },
   "homepage": "https://nullscript.js.org",
   "bugs": {
@@ -108,17 +101,18 @@
     "commands": []
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "npm run clean && npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "package": "vsce package",
     "publish": "vsce publish",
-    "clean": "rm *.vsix"
+    "clean": "node -e \"fs.rmSync('out', { recursive: true, force: true })\"",
+    "test": "npm run compile && node --test test/*.test.js"
   },
   "devDependencies": {
     "@types/node": "20.x",
     "@types/vscode": "^1.74.0",
-    "@vscode/vsce": "^3.6.0",
+    "@vscode/vsce": "^4.1.1",
     "typescript": "^5.9.2"
   }
 }

@@ -33,14 +33,14 @@
 ### 🚀 **Smart Auto-Completion**
 - **Keyword suggestions** for all NullScript keywords and methods
 - **Context-aware completions** for `speak.` and `clock.` methods
-- **Import assistance** with module suggestions
+- **Import assistance** with Node.js module suggestions
 - **Design pattern snippets** for common programming patterns
 
 ### 💡 **Rich Hover Documentation**
 - **Comprehensive tooltips** with detailed explanations
 - **JavaScript equivalents** showing how NullScript transpiles
 - **Usage examples** and best practices
-- **Performance hints** and category tips
+- **Related keywords** in the same category
 
 ### 🎨 **Beautiful Syntax Highlighting**
 - **Full syntax support** for `.ns` files
@@ -59,11 +59,11 @@
 
 Create a new file with the `.ns` extension:
 
-```javascript
+```nullscript
 // hello.ns
 run greet(name) {
     speak.say(`Hello, ${name}!`);
-    speak.log("Welcome to NullScript!");
+    speak.whisper("Welcome to NullScript!");
 }
 
 greet("World");
@@ -71,7 +71,7 @@ greet("World");
 
 ### 2. Experience the Intelligence
 
-- **Type `speak.`** - Get suggestions for console methods (`say`, `scream`, `yell`)
+- **Type `speak.`** - Get suggestions for every console method
 - **Type `clock.`** - Get suggestions for date methods (`now`, `parse`)
 - **Hover over keywords** - See detailed documentation with examples
 - **Use snippets** - Type `run`, `model`, `whatever`, etc. and press Tab
