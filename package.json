@@ -1,8 +1,8 @@
 {
   "name": "nullscript-intelligence",
   "displayName": "NullScript Intelligence",
-  "description": "Intelligent language support for NullScript: smart auto-completion with design patterns, contextual hover documentation, import assistance, and beautiful syntax highlighting",
-  "version": "0.2.0",
+  "description": "Hover details, completion, and friendly error messages for NullScript, with syntax highlighting and snippets",
+  "version": "1.0.0",
   "publisher": "nullscript-lang",
   "icon": "./images/icon.png",
   "engines": {
@@ -10,9 +10,7 @@
   },
   "categories": [
     "Programming Languages",
-    "Language Packs",
-    "Snippets",
-    "Linters"
+    "Snippets"
   ],
   "keywords": [
     "nullscript",
@@ -23,17 +21,12 @@
     "intellisense",
     "hover",
     "documentation",
-    "error-detection",
     "language-support",
-    "syntax-highlighting",
-    "transpiler",
-    "compiler",
-    "language-server"
+    "syntax-highlighting"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/nullscript-lang/nullscript-intelligence.git",
-    "directory": "vscode-extension"
+    "url": "https://github.com/nullscript-lang/nullscript-intelligence.git"
   },
   "homepage": "https://nullscript.js.org",
   "bugs": {
@@ -58,7 +51,7 @@
     }
   ],
   "activationEvents": [],
-  "main": "./out/extension.js",
+  "main": "./dist/extension.js",
   "contributes": {
     "languages": [
       {
@@ -72,8 +65,8 @@
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./images/file-icon.png",
-          "dark": "./images/file-icon.png"
+          "light": "./images/file-icon-light.svg",
+          "dark": "./images/file-icon-dark.svg"
         }
       }
     ],
@@ -96,29 +89,43 @@
         "nullscript.completion.enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Enable intelligent auto-completion for NullScript keywords and methods"
+          "description": "Suggest names, members, keywords, and snippets while typing"
         },
         "nullscript.hover.enabled": {
           "type": "boolean",
           "default": true,
-          "description": "Enable smart hover documentation with examples and tips"
+          "description": "Show details for the element under the pointer"
+        },
+        "nullscript.validation.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Report mistakes while typing"
+        },
+        "nullscript.validation.types": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also report wrong value counts, misspelled properties, and other mistakes that need type information"
         }
       }
     },
     "commands": []
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "npm run clean && npm run compile && npm run bundle",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
     "package": "vsce package",
     "publish": "vsce publish",
-    "clean": "rm *.vsix"
+    "clean": "node -e \"for (const folder of ['out', 'dist']) fs.rmSync(folder, { recursive: true, force: true })\"",
+    "test": "npm run compile && npm run bundle && node --test test/*.test.js",
+    "bundle": "node scripts/bundle.mjs",
+    "update:compiler": "node scripts/update-compiler.mjs"
   },
   "devDependencies": {
     "@types/node": "20.x",
     "@types/vscode": "^1.74.0",
-    "@vscode/vsce": "^3.6.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
     "typescript": "^5.9.2"
   }
 }

@@ -68,7 +68,14 @@ vscode-extension/
 
 ### Key Files Explained
 
-- **`src/extension.ts`**: Contains the main extension logic including completion and hover providers
+- **`src/extension.ts`**: Registers every provider
+- **`src/completion.ts`**, **`src/hover.ts`**, **`src/navigation.ts`**, **`src/diagnostics.ts`**: The providers. They only translate between VS Code and `src/service`
+- **`src/service`**: Finds the answers. It compiles `.ns` files in memory, asks the TypeScript language service, and maps positions back. It has no VS Code dependency so it can be unit tested
+- **`compiler/nullscript.wasm`**: The NullScript compiler. After changing it, run `npm run update:compiler` with the `nullscript` repository next to this one
+- **`scripts/bundle.mjs`**: Packs everything into `dist`, which is what VS Code loads
+- **`src/context.ts`**: Works out what the cursor is on; has no VS Code dependency so it can be unit tested
+- **`src/snippets.ts`**: Completion snippets
+- **`test/fixtures/keywords.json`**: Output of `nsc keywords --format json`; tests compare it with `src/keywords.ts`
 - **`src/keywords.ts`**: Defines all NullScript keywords with their JavaScript equivalents, descriptions, and examples
 - **`src/interface.ts`**: TypeScript interfaces for type safety
 - **`package.json`**: Extension manifest defining activation events, contributions, and metadata
@@ -205,7 +212,7 @@ When adding new NullScript keywords, follow this pattern in `src/keywords.ts`:
   category: KeywordCategory.APPROPRIATE_CATEGORY,
   description: "Clear description of what this keyword does",
   syntax: "yournewkeyword (parameters) { ... }",
-  example: "yournewkeyword (x > 5) { speak.say('Hello'); }"
+  example: "yournewkeyword (x above 5) { terminal.log('Hello'); }"
 }
 ```
 

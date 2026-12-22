@@ -1,0 +1,332 @@
+[
+  {
+    "nullscript": "incase",
+    "javascript": "if",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "orelse",
+    "javascript": "else",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "foreach",
+    "javascript": "for",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "whilst",
+    "javascript": "while",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "do",
+    "javascript": "do",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "switchon",
+    "javascript": "switch",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "case",
+    "javascript": "case",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "bydefault",
+    "javascript": "default",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "breakout",
+    "javascript": "break",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "continueon",
+    "javascript": "continue",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "return",
+    "javascript": "return",
+    "category": "Control Flow",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "let",
+    "javascript": "let",
+    "category": "Variables & Declarations",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "constant",
+    "javascript": "const",
+    "category": "Variables & Declarations",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "var",
+    "javascript": "var",
+    "category": "Variables & Declarations",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "func",
+    "javascript": "function",
+    "category": "Functions & Methods",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "trythis",
+    "javascript": "try",
+    "category": "Error Handling",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "catchit",
+    "javascript": "catch",
+    "category": "Error Handling",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "finallydo",
+    "javascript": "finally",
+    "category": "Error Handling",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "throwout",
+    "javascript": "throw",
+    "category": "Error Handling",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "classdef",
+    "javascript": "class",
+    "category": "Object-Oriented",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "extending",
+    "javascript": "extends",
+    "category": "Object-Oriented",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "anew",
+    "javascript": "new",
+    "category": "Object-Oriented",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "thisone",
+    "javascript": "this",
+    "category": "Object-Oriented",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "superior",
+    "javascript": "super",
+    "category": "Object-Oriented",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "statically",
+    "javascript": "static",
+    "category": "Object-Oriented",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "deleting",
+    "javascript": "delete",
+    "category": "Object-Oriented",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "construct",
+    "javascript": "constructor",
+    "category": "Object-Oriented",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "getter",
+    "javascript": "get",
+    "category": "Object-Oriented",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "setter",
+    "javascript": "set",
+    "category": "Object-Oriented",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "asyncly",
+    "javascript": "async",
+    "category": "Async/Await",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "awaiting",
+    "javascript": "await",
+    "category": "Async/Await",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "importing",
+    "javascript": "import",
+    "category": "Modules & Imports",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "exporting",
+    "javascript": "export",
+    "category": "Modules & Imports",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "truthy",
+    "javascript": "true",
+    "category": "Boolean Values",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "falsy",
+    "javascript": "false",
+    "category": "Boolean Values",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "null",
+    "javascript": "null",
+    "category": "Boolean Values",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "undefined",
+    "javascript": "undefined",
+    "category": "Boolean Values",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "and",
+    "javascript": "&&",
+    "category": "Operators",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "or",
+    "javascript": "||",
+    "category": "Operators",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "not",
+    "javascript": "!",
+    "category": "Operators",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "equals",
+    "javascript": "===",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "notequals",
+    "javascript": "!==",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "above",
+    "javascript": ">",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "below",
+    "javascript": "<",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "atleast",
+    "javascript": ">=",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "atmost",
+    "javascript": "<=",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "typename",
+    "javascript": "typeof",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "isinstance",
+    "javascript": "instanceof",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "within",
+    "javascript": "in",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "outof",
+    "javascript": "of",
+    "category": "Operators",
+    "scope": "contextual"
+  },
+  {
+    "nullscript": "yielding",
+    "javascript": "yield",
+    "category": "Utility",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "voiding",
+    "javascript": "void",
+    "category": "Utility",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "debugnow",
+    "javascript": "debugger",
+    "category": "Utility",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "withscope",
+    "javascript": "with",
+    "category": "Utility",
+    "scope": "reserved"
+  },
+  {
+    "nullscript": "terminal",
+    "javascript": "console",
+    "category": "Console Methods",
+    "scope": "global"
+  }
+]

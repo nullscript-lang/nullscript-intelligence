@@ -3,8 +3,9 @@ export interface KeywordMapping {
   javascript: string;
   category: KeywordCategory;
   description: string;
-  syntax?: string;
-  example?: string;
+  hint: string;
+  syntax: string;
+  example: string;
 }
 
 export enum KeywordCategory {
@@ -12,11 +13,7 @@ export enum KeywordCategory {
   VARIABLES = "Variables & Declarations",
   FUNCTIONS = "Functions & Methods",
   OPERATORS = "Operators",
-  TYPES = "Types & Classes",
   CONSOLE = "Console Methods",
-  GLOBAL_OBJECTS = "Global Objects",
-  GLOBAL_FUNCTIONS = "Global Functions",
-  TIMING = "Timing Functions",
   BOOLEAN = "Boolean Values",
   MODULES = "Modules & Imports",
   ERROR_HANDLING = "Error Handling",

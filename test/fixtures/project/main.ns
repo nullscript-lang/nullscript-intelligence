@@ -1,0 +1,17 @@
+importing { loadUser, Counter } from "./users.ns";
+importing { readFile } from "node:fs/promises";
+
+constant names = ["Ada", "Alan"];
+constant pattern = /a+/gi;
+
+asyncly func greet(id) {
+  constant user = awaiting loadUser(id);
+  incase (user.age atleast 18 and not names.includes(user.name)) {
+    terminal.log(`Hello ${user.name}`, 255);
+  }
+  return user?.name ?? "nobody";
+}
+
+constant counter = anew Counter();
+counter.increase();
+terminal.log(awaiting greet(1), awaiting readFile("a"), pattern, (x) => x * 2);

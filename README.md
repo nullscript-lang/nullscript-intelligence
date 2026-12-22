@@ -1,109 +1,48 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/nullscript-lang/nullscript-intelligence/refs/heads/main/images/icon.png" alt="NullScript Logo" width="128" height="128">
-  <h1 align="center">
-    NullScript Intelligence
-  </h1>
 
-  <p align="center">
-    Intelligent language support for NullScript in VS Code
-  </p>
+<img src="images/icon.png" alt="" width="96" height="96">
 
-  <p align="center">
-    <a href="https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence">
-      <img src="https://img.shields.io/visual-studio-marketplace/v/nullscript-lang.nullscript-intelligence?style=flat-square" alt="Latest Release">
-    </a>
-    <a href="https://github.com/nullscript-lang/nullscript/blob/main/LICENSE">
-      <img src="https://img.shields.io/github/license/nullscript-lang/nullscript?style=flat-square" alt="License">
-    </a>
-  </p>
+# NullScript Intelligence
 
-  <p align="center">
-    <a href="https://nullscript.js.org">📚 Documentation</a>
-    ·
-    <a href="https://nullscript.js.org/examples/basic.html">💡 Examples</a>
-    ·
-    <a href="https://nullscript.js.org/reference/keywords.html">🔤 Keywords</a>
-  </p>
+Everything [NullScript](https://nullscript.js.org) needs in VS Code: types on hover, errors in plain words, and completion that knows your code.
+
+[Install](https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence) · [Guide](https://nullscript.js.org/guide/vscode-extension) · [Playground](https://nullscript.js.org/playground)
+
 </div>
 
-> **The ultimate VS Code extension for NullScript development** - featuring intelligent auto-completion, contextual documentation, and beautiful syntax highlighting.
+## Hover over anything
 
-## ✨ Features
+Names show their type and documentation, also from other files, built-ins, and Node.js modules. Keywords show their JavaScript word. Symbols and regular expressions explain what they do.
 
-### 🚀 **Smart Auto-Completion**
-- **Keyword suggestions** for all NullScript keywords and methods
-- **Context-aware completions** for `speak.` and `clock.` methods
-- **Import assistance** with module suggestions
-- **Design pattern snippets** for common programming patterns
+<img src="images/hover.png" alt="Hovering over loadUser shows its type and documentation" width="800">
 
-### 💡 **Rich Hover Documentation**
-- **Comprehensive tooltips** with detailed explanations
-- **JavaScript equivalents** showing how NullScript transpiles
-- **Usage examples** and best practices
-- **Performance hints** and category tips
+## Errors that help
 
-### 🎨 **Beautiful Syntax Highlighting**
-- **Full syntax support** for `.ns` files
-- **Keyword highlighting** with distinct colors
-- **String and comment support** with proper formatting
-- **Bracket matching** and indentation guides
+Mistakes appear while you type, with what is wrong and what to write instead. Misspelled names have a quick fix.
 
-### 🔧 **Developer Experience**
-- **Code snippets** for common patterns
-- **Language configuration** with proper indentation
-- **File association** for `.ns` files
+<img src="images/error.png" alt="An error explains that limit is a constant and suggests let" width="800">
 
-## 🚀 Quick Start
+## And the rest
 
-### 1. Create Your First NullScript File
+| Feature | Details |
+| --- | --- |
+| **Completion** | Names, members, imports, and keywords. Type `const` to get `constant` |
+| **Parameter hints** | What a function takes, while you write the call |
+| **Go to definition** | Works across files |
+| **Highlighting** | Keywords, template literals, regular expressions, and more |
+| **Snippets** | Functions, classes, loops, and common patterns |
 
-Create a new file with the `.ns` extension:
+You do not need `nsc` or Node.js. Everything runs inside VS Code, and nothing leaves your computer.
 
-```javascript
-// hello.ns
-run greet(name) {
-    speak.say(`Hello, ${name}!`);
-    speak.log("Welcome to NullScript!");
-}
+## Settings
 
-greet("World");
-```
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `nullscript.hover.enabled` | `true` | Show details on hover |
+| `nullscript.completion.enabled` | `true` | Show completions |
+| `nullscript.validation.enabled` | `true` | Report mistakes while typing |
+| `nullscript.validation.types` | `true` | Also report mistakes that need type information |
 
-### 2. Experience the Intelligence
+## Links
 
-- **Type `speak.`** - Get suggestions for console methods (`say`, `scream`, `yell`)
-- **Type `clock.`** - Get suggestions for date methods (`now`, `parse`)
-- **Hover over keywords** - See detailed documentation with examples
-- **Use snippets** - Type `run`, `model`, `whatever`, etc. and press Tab
-
-
-Learn more at [nullscript.js.org](https://nullscript.js.org/guide/vscode-extension.html)
-
-## 🤝 Contributing
-
-We welcome contributions to improve NullScript Intelligence! Here's how you can help:
-
-### Quick Start for Contributors
-
-1. **Fork the repository** on GitHub
-2. **Clone your fork**: `git clone https://github.com/nullscript-lang/nullscript-intelligence.git`
-3. **Install dependencies**: `npm install`
-4. **Make your changes** to the extension code
-5. **Test your changes**: Press F5 to run the extension in a new VS Code window
-6. **Submit a pull request** with a clear description of your changes
-
-### Areas We Need Help With
-
-- 🐛 **Bug fixes** - Help us squash bugs and improve reliability
-- ✨ **New features** - Add new keywords, snippets, or completion improvements
-- 📚 **Documentation** - Improve READMEs, code comments, and user guides
-- 🧪 **Testing** - Add tests for existing and new functionality
-- 🎨 **UI/UX** - Improve hover documentation and completion presentation
-
-For detailed contribution guidelines, see our [Contributing Guide](https://github.com/nullscript-lang/nullscript-intelligence/blob/main/CONTRIBUTING.md).
-
----
-
-**Happy coding with NullScript! 🎭✨**
-
-*Made with ❤️ by the NullScript Language Team*
+[Documentation](https://nullscript.js.org/guide/vscode-extension) · [Report a bug](https://github.com/nullscript-lang/nullscript-intelligence/issues) · [Contribute](https://github.com/nullscript-lang/nullscript-intelligence/blob/main/CONTRIBUTING.md) · [MIT license](LICENSE.md)

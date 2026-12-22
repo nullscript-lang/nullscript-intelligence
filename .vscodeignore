@@ -2,7 +2,13 @@
 src/**
 tsconfig.json
 *.ts
-!out/**/*.js
+!dist/**/*.d.ts
+out/**
+scripts/**
+compiler/**
+
+package-lock.json
+**/*.map
 
 # Build and development files
 .vscode/**
@@ -80,3 +86,12 @@ jspm_packages/
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Repository files
+.github/**
+.claude/**
+.impeccable/**
+
+# README screenshots are loaded from GitHub
+images/hover.png
+images/error.png

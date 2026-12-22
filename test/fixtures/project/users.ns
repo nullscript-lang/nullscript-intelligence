@@ -1,0 +1,16 @@
+/**
+ * Loads one user.
+ * @param {number} id The number of the user
+ * @returns {Promise<{ name: string, age: number }>} the user
+ */
+exporting asyncly func loadUser(id) {
+  return { name: "Ada", age: id };
+}
+
+exporting classdef Counter {
+  count = 0;
+  increase() {
+    thisone.count += 1;
+    return thisone;
+  }
+}

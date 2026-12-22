@@ -1,128 +1,129 @@
 {
   "NullScript Function": {
-    "prefix": "run",
+    "prefix": "func",
     "body": [
-      "run ${1:functionName}(${2:params}) {",
-      "    ${3:// function body}",
-      "    return ${4:value};",
+      "func ${1:functionName}(${2:params}) {",
+      "    $0",
       "}"
     ],
-    "description": "Create a NullScript function"
+    "description": "Function"
   },
   "NullScript Async Function": {
-    "prefix": "later",
+    "prefix": "asyncly",
     "body": [
-      "later run ${1:functionName}(${2:params}) {",
-      "    ${3:// async function body}",
-      "    return hold ${4:promise};",
+      "asyncly func ${1:functionName}(${2:params}) {",
+      "    $0",
       "}"
     ],
-    "description": "Create an async NullScript function"
+    "description": "Async function"
   },
   "NullScript Class": {
-    "prefix": "model",
+    "prefix": "classdef",
     "body": [
-      "model ${1:ClassName} {",
-      "    run __init__(${2:params}) {",
-      "        ${3:// constructor}",
-      "    }",
-      "",
-      "    run ${4:methodName}(${5:params}) {",
-      "        ${6:// method body}",
+      "classdef ${1:ClassName} {",
+      "    construct(${2:params}) {",
+      "        $0",
       "    }",
       "}"
     ],
-    "description": "Create a NullScript class"
+    "description": "Class with a constructor"
   },
-  "NullScript If Statement": {
-    "prefix": "whatever",
+  "NullScript If": {
+    "prefix": "incase",
     "body": [
-      "whatever (${1:condition}) {",
-      "    ${2:// if true}",
-      "} otherwise {",
-      "    ${3:// if false}",
+      "incase (${1:condition}) {",
+      "    $0",
       "}"
     ],
-    "description": "Create a NullScript if statement"
+    "description": "If statement"
   },
-  "NullScript For Loop": {
-    "prefix": "since",
+  "NullScript If Else": {
+    "prefix": "incaseelse",
     "body": [
-      "since (let ${1:i} = 0; ${1:i} < ${2:length}; ${1:i}++) {",
-      "    ${3:// loop body}",
+      "incase (${1:condition}) {",
+      "    $2",
+      "} orelse {",
+      "    $0",
       "}"
     ],
-    "description": "Create a NullScript for loop"
+    "description": "If and else statement"
   },
-  "NullScript While Loop": {
-    "prefix": "when",
+  "NullScript For Of": {
+    "prefix": "foreach",
     "body": [
-      "when (${1:condition}) {",
-      "    ${2:// loop body}",
+      "foreach (constant ${1:item} outof ${2:items}) {",
+      "    $0",
       "}"
     ],
-    "description": "Create a NullScript while loop"
+    "description": "Loop over values"
   },
-  "NullScript Try-Catch": {
-    "prefix": "test",
+  "NullScript For": {
+    "prefix": "foreachi",
     "body": [
-      "test {",
-      "    ${1:// try code}",
-      "} grab (${2:error}) {",
-      "    ${3:// handle error}",
-      "} atLast {",
-      "    ${4:// finally}",
+      "foreach (let ${1:i} = 0; ${1:i} below ${2:length}; ${1:i}++) {",
+      "    $0",
       "}"
     ],
-    "description": "Create a NullScript try-catch block"
+    "description": "Loop with a counter"
   },
-  "NullScript Console Log": {
-    "prefix": "speak.say",
+  "NullScript While": {
+    "prefix": "whilst",
     "body": [
-      "speak.say(${1:message});"
+      "whilst (${1:condition}) {",
+      "    $0",
+      "}"
     ],
-    "description": "Log a message to console"
+    "description": "While loop"
   },
-  "NullScript Console Error": {
-    "prefix": "speak.scream",
+  "NullScript Switch": {
+    "prefix": "switchon",
     "body": [
-      "speak.scream(${1:error});"
+      "switchon (${1:value}) {",
+      "    case ${2:option}:",
+      "        $0",
+      "        breakout;",
+      "    bydefault:",
+      "}"
     ],
-    "description": "Log an error to console"
+    "description": "Switch statement"
   },
-  "NullScript Console Warn": {
-    "prefix": "speak.yell",
+  "NullScript Try Catch": {
+    "prefix": "trythis",
     "body": [
-      "speak.yell(${1:warning});"
+      "trythis {",
+      "    $0",
+      "} catchit (${1:error}) {",
+      "    terminal.error(${1:error});",
+      "}"
     ],
-    "description": "Log a warning to console"
+    "description": "Try and catch block"
   },
   "NullScript Import": {
-    "prefix": "use",
+    "prefix": "importing",
     "body": [
-      "use { ${1:imports} } from '${2:module}';"
+      "importing { ${1:names} } from \"${2:module}\";"
     ],
-    "description": "Import from module"
+    "description": "Import from a module"
   },
   "NullScript Export": {
-    "prefix": "share",
+    "prefix": "exporting",
     "body": [
-      "share { ${1:exports} };"
+      "exporting { ${1:names} };"
     ],
-    "description": "Export items"
+    "description": "Export names"
   },
-  "NullScript Variable": {
-    "prefix": "fixed",
+  "NullScript Constant": {
+    "prefix": "constant",
     "body": [
-      "fixed ${1:variableName} = ${2:value};"
+      "constant ${1:name} = ${2:value};"
     ],
-    "description": "Create a constant variable"
+    "description": "Constant"
   },
-  "NullScript Let Variable": {
-    "prefix": "let",
+  "NullScript Log": {
+    "prefix": "terminal.log",
     "body": [
-      "let ${1:variableName} = ${2:value};"
+      "terminal.log(${1:value});"
     ],
-    "description": "Create a let variable"
+    "description": "Print a message"
   }
 }
