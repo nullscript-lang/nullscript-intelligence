@@ -1,22 +1,36 @@
-<img src="images/icon.png" alt="" width="64" height="64">
+<div align="center">
+
+<img src="images/icon.png" alt="" width="96" height="96">
 
 # NullScript Intelligence
 
-Support for [NullScript](https://nullscript.js.org) in VS Code.
+Everything [NullScript](https://nullscript.js.org) needs in VS Code: types on hover, errors in plain words, and completion that knows your code.
 
-- **Hover** over anything: names show their type and documentation, keywords their JavaScript word, symbols and regular expressions what they do
-- **Problems** in plain words while you type, with quick fixes
-- **Completion** for names, members, imports, and keywords. You can type the JavaScript word: `const` suggests `constant`
-- **Parameter hints** and **Go to definition** across files
-- **Highlighting** and **snippets**
+[Install](https://marketplace.visualstudio.com/items?itemName=nullscript-lang.nullscript-intelligence) · [Guide](https://nullscript.js.org/guide/vscode-extension) · [Playground](https://nullscript.js.org/playground)
 
-```js
-func greet(name) {
-  terminal.log(`Hello, ${name}`);
-}
+</div>
 
-greet("World");
-```
+## Hover over anything
+
+Names show their type and documentation, also from other files, built-ins, and Node.js modules. Keywords show their JavaScript word. Symbols and regular expressions explain what they do.
+
+<img src="images/hover.png" alt="Hovering over loadUser shows its type and documentation" width="800">
+
+## Errors that help
+
+Mistakes appear while you type, with what is wrong and what to write instead. Misspelled names have a quick fix.
+
+<img src="images/error.png" alt="An error explains that limit is a constant and suggests let" width="800">
+
+## And the rest
+
+| Feature | Details |
+| --- | --- |
+| **Completion** | Names, members, imports, and keywords. Type `const` to get `constant` |
+| **Parameter hints** | What a function takes, while you write the call |
+| **Go to definition** | Works across files |
+| **Highlighting** | Keywords, template literals, regular expressions, and more |
+| **Snippets** | Functions, classes, loops, and common patterns |
 
 You do not need `nsc` or Node.js. Everything runs inside VS Code, and nothing leaves your computer.
 
@@ -31,4 +45,4 @@ You do not need `nsc` or Node.js. Everything runs inside VS Code, and nothing le
 
 ## Links
 
-[Documentation](https://nullscript.js.org/guide/vscode-extension) · [Report a bug](https://github.com/nullscript-lang/nullscript-intelligence/issues) · [Contribute](https://github.com/nullscript-lang/nullscript-intelligence/blob/main/CONTRIBUTING.md)
+[Documentation](https://nullscript.js.org/guide/vscode-extension) · [Report a bug](https://github.com/nullscript-lang/nullscript-intelligence/issues) · [Contribute](https://github.com/nullscript-lang/nullscript-intelligence/blob/main/CONTRIBUTING.md) · [MIT license](LICENSE.md)

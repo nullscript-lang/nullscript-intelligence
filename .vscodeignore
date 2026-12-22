@@ -91,3 +91,7 @@ jspm_packages/
 .github/**
 .claude/**
 .impeccable/**
+
+# README screenshots are loaded from GitHub
+images/hover.png
+images/error.png
