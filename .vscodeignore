@@ -83,3 +83,8 @@ jspm_packages/
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Repository files
+.github/**
+.claude/**
+.impeccable/**
