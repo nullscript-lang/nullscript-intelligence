@@ -1,0 +1,144 @@
+name: Release
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+env:
+  TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+  verify:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          persist-credentials: false
+      - name: Check for an unreleased version
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          number='(0|[1-9][0-9]*)'
+          if [[ ! "$VERSION" =~ ^$number\.$number\.$number$ ]]; then
+            echo "Expected a stable package version, got $VERSION" >&2
+            exit 1
+          fi
+          if error=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$VERSION" --silent 2>&1); then
+            echo "Release v$VERSION already exists."
+          elif [[ "$error" == *"(HTTP 404)"* ]]; then
+            if ! grep -qE "^## \[$VERSION\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md; then
+              echo "CHANGELOG.md needs a dated entry for $VERSION" >&2
+              exit 1
+            fi
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          else
+            echo "$error" >&2
+            exit 1
+          fi
+
+  package:
+    needs: verify
+    if: needs.verify.outputs.version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: nullscript-intelligence-*.vsix
+          if-no-files-found: error
+
+  release:
+    needs: [verify, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      TAG: v${{ needs.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TARGET_SHA }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: vsix
+      - name: Prepare release notes
+        shell: bash
+        run: |
+          awk -v heading="## [$VERSION]" '
+            index($0, heading) == 1 { found=1; next }
+            found && /^## / { exit }
+            found { print }
+          ' CHANGELOG.md > changes.md
+          if ! grep -q '[^[:space:]]' changes.md; then
+            echo "Missing changelog entry for $TAG" >&2
+            exit 1
+          fi
+          previous=$(git describe --tags --abbrev=0 --match 'v*' --exclude "$TAG" "$TARGET_SHA" 2>/dev/null || true)
+          if [[ -n "$previous" ]]; then
+            changelog="compare/$previous...$TAG"
+          else
+            changelog="commits/$TAG"
+          fi
+          {
+            echo "## What's Changed"
+            cat changes.md
+            printf '\n## Install\n\n```bash\ncode --install-extension nullscript-lang.nullscript-intelligence\n```\n\nOr download the `.vsix` file below and choose "Install from VSIX" in the Extensions view.\n'
+            printf '\n**Full changelog:** https://github.com/%s/%s\n' "$GITHUB_REPOSITORY" "$changelog"
+          } | cat -s > release-notes.md
+      - name: Verify or create the version tag
+        shell: bash
+        run: |
+          if git show-ref --verify --quiet "refs/tags/$TAG"; then
+            if [[ "$(git rev-parse "refs/tags/$TAG^{commit}")" != "$TARGET_SHA" ]]; then
+              echo "$TAG already points to another commit." >&2
+              exit 1
+            fi
+          else
+            git tag "$TAG" "$TARGET_SHA"
+            git push origin "refs/tags/$TAG"
+          fi
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --target "$TARGET_SHA" --verify-tag --title "$TAG" \
+            --notes-file release-notes.md \
+            "nullscript-intelligence-$VERSION.vsix"
