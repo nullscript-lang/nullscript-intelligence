@@ -1,3 +1,5 @@
+<img src="images/icon.png" alt="" width="64" height="64">
+
 # NullScript Intelligence
 
 Support for [NullScript](https://nullscript.js.org) in VS Code.
