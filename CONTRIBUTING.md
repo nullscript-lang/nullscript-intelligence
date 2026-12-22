@@ -68,8 +68,11 @@ vscode-extension/
 
 ### Key Files Explained
 
-- **`src/extension.ts`**: Registers the completion and hover providers
-- **`src/completion.ts`**, **`src/hover.ts`**: The providers
+- **`src/extension.ts`**: Registers every provider
+- **`src/completion.ts`**, **`src/hover.ts`**, **`src/navigation.ts`**, **`src/diagnostics.ts`**: The providers. They only translate between VS Code and `src/service`
+- **`src/service`**: Finds the answers. It compiles `.ns` files in memory, asks the TypeScript language service, and maps positions back. It has no VS Code dependency so it can be unit tested
+- **`compiler/nullscript.wasm`**: The NullScript compiler. After changing it, run `npm run update:compiler` with the `nullscript` repository next to this one
+- **`scripts/bundle.mjs`**: Packs everything into `dist`, which is what VS Code loads
 - **`src/context.ts`**: Works out what the cursor is on; has no VS Code dependency so it can be unit tested
 - **`src/snippets.ts`**: Completion snippets
 - **`test/fixtures/keywords.json`**: Output of `nsc keywords --format json`; tests compare it with `src/keywords.ts`

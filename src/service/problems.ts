@@ -26,7 +26,10 @@ export function problemsIn(
   return [
     ...found,
     ...types.filter(
-      ({ start }) => !found.some((problem) => problem.start === start),
+      ({ start }) =>
+        !found.some(
+          (problem) => problem.start === start && problem.severity === "error",
+        ),
     ),
   ];
 }

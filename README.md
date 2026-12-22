@@ -2,10 +2,11 @@
 
 Support for [NullScript](https://nullscript.js.org) in VS Code.
 
-- **Highlighting** for `.ns` files
-- **Completion** for every keyword. You can type the JavaScript word: `const` suggests `constant`
-- **Hover** over a keyword to see its JavaScript word, how to remember it, and an example
-- **Snippets** for functions, classes, loops, and common patterns
+- **Hover** over anything: names show their type and documentation, keywords their JavaScript word, symbols and regular expressions what they do
+- **Problems** in plain words while you type, with quick fixes
+- **Completion** for names, members, imports, and keywords. You can type the JavaScript word: `const` suggests `constant`
+- **Parameter hints** and **Go to definition** across files
+- **Highlighting** and **snippets**
 
 ```js
 func greet(name) {
@@ -15,14 +16,16 @@ func greet(name) {
 greet("World");
 ```
 
-The extension does not check your code. Run `nsc dev src` in a terminal to see errors as you save.
+You do not need `nsc` or Node.js. Everything runs inside VS Code, and nothing leaves your computer.
 
 ## Settings
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
+| `nullscript.hover.enabled` | `true` | Show details on hover |
 | `nullscript.completion.enabled` | `true` | Show completions |
-| `nullscript.hover.enabled` | `true` | Show documentation on hover |
+| `nullscript.validation.enabled` | `true` | Report mistakes while typing |
+| `nullscript.validation.types` | `true` | Also report mistakes that need type information |
 
 ## Links
 
