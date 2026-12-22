@@ -363,3 +363,9 @@ Thank you for contributing to NullScript Intelligence! Your efforts help make Nu
 ---
 
 **Questions?** Feel free to open an issue or start a discussion on GitHub!
+
+## Releasing
+
+1. Change the version in `package.json`, and add a dated entry such as `## [1.2.3] - 2027-01-31` to `CHANGELOG.md`.
+2. Merge to `main`. When the tests pass, the Release workflow builds the package, then creates the tag and the GitHub release.
+3. Then publish the attached `.vsix` file with `npx vsce publish --packagePath <file>`.
