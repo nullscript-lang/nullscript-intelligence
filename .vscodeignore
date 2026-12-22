@@ -2,7 +2,10 @@
 src/**
 tsconfig.json
 *.ts
-!out/**/*.js
+!dist/**/*.d.ts
+out/**
+scripts/**
+compiler/**
 
 package-lock.json
 **/*.map

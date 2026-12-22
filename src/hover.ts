@@ -1,51 +1,33 @@
 import * as vscode from "vscode";
-import { isInsideTextOrComment } from "./context";
-import { KeywordMapping } from "./interface";
-import { KEYWORDS } from "./keywords";
-
-const KEYWORDS_BY_NAME = new Map(
-  KEYWORDS.map((keyword) => [keyword.nullscript, keyword]),
-);
+import { hoverAt } from "./service/hover";
+import { isEnabled, ServiceProvider, toRange } from "./workspace";
 
 export class NullScriptHoverProvider implements vscode.HoverProvider {
+  constructor(private readonly service: ServiceProvider) {}
+
   provideHover(
     document: vscode.TextDocument,
     position: vscode.Position,
   ): vscode.Hover | undefined {
-    const config = vscode.workspace.getConfiguration("nullscript", document);
-    if (!config.get<boolean>("hover.enabled", true)) {
+    if (!isEnabled("hover.enabled", document)) {
       return undefined;
     }
-
-    const range = document.getWordRangeAtPosition(position, /[\w$]+/);
-    if (!range) {
+    const content = hoverAt(
+      this.service(),
+      document.fileName,
+      document.offsetAt(position),
+    );
+    if (!content) {
       return undefined;
     }
-    const keyword = KEYWORDS_BY_NAME.get(document.getText(range));
-    if (!keyword) {
-      return undefined;
+    const markdown = new vscode.MarkdownString();
+    if (content.signature) {
+      markdown.appendCodeblock(content.signature, "nullscript");
     }
-
-    const beforeWord = document
-      .lineAt(range.start)
-      .text.slice(0, range.start.character);
-    const isProperty = /(?:^|[^.])\.\s*$/.test(beforeWord);
-    if (
-      isProperty ||
-      isInsideTextOrComment(document.getText(), document.offsetAt(range.start))
-    ) {
-      return undefined;
+    markdown.appendMarkdown(content.text.join("\n\n"));
+    for (const example of content.examples) {
+      markdown.appendCodeblock(example, "nullscript");
     }
-
-    return new vscode.Hover(describe(keyword), range);
+    return new vscode.Hover(markdown, toRange(document, content));
   }
-}
-
-function describe(keyword: KeywordMapping): vscode.MarkdownString {
-  return new vscode.MarkdownString(
-    `**\`${keyword.nullscript}\`** is \`${keyword.javascript}\` in JavaScript\n\n` +
-      `${keyword.description}. Remember it as: ${keyword.hint}.\n\n`,
-  )
-    .appendCodeblock(keyword.syntax, "nullscript")
-    .appendCodeblock(keyword.example, "nullscript");
 }

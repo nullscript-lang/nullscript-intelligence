@@ -3,15 +3,8 @@ import { completionContext, isInsideTextOrComment } from "./context";
 import { KeywordCategory, KeywordMapping } from "./interface";
 import { KEYWORDS } from "./keywords";
 import { KEYWORD_SNIPPETS, PATTERN_SNIPPETS } from "./snippets";
-import { TERMINAL_METHODS } from "./terminal";
-
-const NODE_MODULES = [
-  { name: "node:fs", description: "File system operations" },
-  { name: "node:path", description: "Path manipulation utilities" },
-  { name: "node:http", description: "HTTP server and client" },
-  { name: "node:crypto", description: "Cryptographic functionality" },
-  { name: "node:test", description: "Test runner" },
-];
+import { suggestionDetails, suggestionsAt } from "./service/suggestions";
+import { isEnabled, ServiceProvider } from "./workspace";
 
 const COMPLETION_KINDS: Partial<
   Record<KeywordCategory, vscode.CompletionItemKind>
@@ -21,39 +14,95 @@ const COMPLETION_KINDS: Partial<
   [KeywordCategory.BOOLEAN]: vscode.CompletionItemKind.Value,
 };
 
+const NAME_KINDS: Record<string, vscode.CompletionItemKind> = {
+  function: vscode.CompletionItemKind.Function,
+  "local function": vscode.CompletionItemKind.Function,
+  method: vscode.CompletionItemKind.Method,
+  class: vscode.CompletionItemKind.Class,
+  interface: vscode.CompletionItemKind.Interface,
+  const: vscode.CompletionItemKind.Constant,
+  property: vscode.CompletionItemKind.Property,
+  getter: vscode.CompletionItemKind.Property,
+  setter: vscode.CompletionItemKind.Property,
+  module: vscode.CompletionItemKind.Module,
+  "external module name": vscode.CompletionItemKind.Module,
+  directory: vscode.CompletionItemKind.Folder,
+  script: vscode.CompletionItemKind.File,
+};
+
+class NameCompletion extends vscode.CompletionItem {
+  constructor(
+    readonly file: string,
+    readonly offset: number,
+    readonly entry: string,
+    kind: vscode.CompletionItemKind,
+  ) {
+    super(entry, kind);
+  }
+}
+
 export class NullScriptCompletionProvider
   implements vscode.CompletionItemProvider
 {
+  constructor(private readonly service: ServiceProvider) {}
+
   provideCompletionItems(
     document: vscode.TextDocument,
     position: vscode.Position,
   ): vscode.CompletionItem[] | undefined {
-    const config = vscode.workspace.getConfiguration("nullscript", document);
-    if (!config.get<boolean>("completion.enabled", true)) {
+    if (!isEnabled("completion.enabled", document)) {
       return undefined;
     }
-
     const beforeCursor = document
       .lineAt(position)
       .text.slice(0, position.character);
-    const context = completionContext(beforeCursor);
-    if (context.kind === "module") {
-      return moduleCompletions(/['"][^'"]*$/.test(beforeCursor));
-    }
-    if (isInsideTextOrComment(document.getText(), document.offsetAt(position))) {
+    const { kind } = completionContext(beforeCursor);
+    const offset = document.offsetAt(position);
+    if (
+      kind !== "module" &&
+      isInsideTextOrComment(document.getText(), offset)
+    ) {
       return undefined;
     }
-
-    switch (context.kind) {
-      case "member":
-        return memberCompletions(context.object);
-      case "import-clause":
-        return importCompletions();
-      case "statement":
-        return [...keywordCompletions(), ...patternCompletions()];
-      default:
-        return undefined;
+    if (kind === "import-clause") {
+      return importCompletions();
     }
+    const { isMember, entries } = suggestionsAt(
+      this.service(),
+      document.fileName,
+      offset,
+    );
+    const names = entries.map((entry) => {
+      const completion = new NameCompletion(
+        document.fileName,
+        offset,
+        entry.name,
+        NAME_KINDS[entry.kind] ?? vscode.CompletionItemKind.Variable,
+      );
+      completion.sortText = entry.sortText;
+      completion.insertText = entry.insertText;
+      return completion;
+    });
+    return kind === "statement" && !isMember
+      ? [...names, ...keywordCompletions(), ...patternCompletions()]
+      : names;
+  }
+
+  resolveCompletionItem(item: vscode.CompletionItem): vscode.CompletionItem {
+    if (!(item instanceof NameCompletion)) {
+      return item;
+    }
+    const details = suggestionDetails(
+      this.service(),
+      item.file,
+      item.offset,
+      item.entry,
+    );
+    if (details) {
+      item.detail = details.signature;
+      item.documentation = new vscode.MarkdownString(details.text.join("\n\n"));
+    }
+    return item;
   }
 }
 
@@ -105,37 +154,6 @@ function patternCompletions(): vscode.CompletionItem[] {
       vscode.CompletionItemKind.Snippet,
     );
     completion.sortText = `z-${pattern.label}`;
-    return completion;
-  });
-}
-
-function memberCompletions(
-  object: string,
-): vscode.CompletionItem[] | undefined {
-  if (object !== "terminal") {
-    return undefined;
-  }
-  return TERMINAL_METHODS.map(({ name, description }) =>
-    snippetCompletion(
-      {
-        label: name,
-        detail: description,
-        documentation: `Same as \`console.${name}()\` in JavaScript.`,
-        insertText: `${name}($1)`,
-      },
-      vscode.CompletionItemKind.Method,
-    ),
-  );
-}
-
-function moduleCompletions(insideQuotes: boolean): vscode.CompletionItem[] {
-  return NODE_MODULES.map((module) => {
-    const completion = new vscode.CompletionItem(
-      module.name,
-      vscode.CompletionItemKind.Module,
-    );
-    completion.detail = module.description;
-    completion.insertText = insideQuotes ? module.name : `'${module.name}'`;
     return completion;
   });
 }
