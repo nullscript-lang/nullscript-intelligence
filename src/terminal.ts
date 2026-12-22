@@ -1,0 +1,17 @@
+export const TERMINAL_METHODS = [
+  { name: "log", description: "Print a message" },
+  { name: "info", description: "Print information" },
+  { name: "warn", description: "Print a warning" },
+  { name: "error", description: "Print an error" },
+  { name: "debug", description: "Print debug output" },
+  { name: "table", description: "Print rows as a table" },
+  { name: "assert", description: "Print an error when a condition is false" },
+  { name: "count", description: "Count how often this call runs" },
+  { name: "dir", description: "Print the properties of an object" },
+  { name: "group", description: "Indent the following output" },
+  { name: "groupEnd", description: "End the current group" },
+  { name: "time", description: "Start a timer" },
+  { name: "timeEnd", description: "Stop a timer and print the elapsed time" },
+  { name: "trace", description: "Print a stack trace" },
+  { name: "clear", description: "Clear the output" },
+];

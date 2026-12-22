@@ -209,7 +209,7 @@ When adding new NullScript keywords, follow this pattern in `src/keywords.ts`:
   category: KeywordCategory.APPROPRIATE_CATEGORY,
   description: "Clear description of what this keyword does",
   syntax: "yournewkeyword (parameters) { ... }",
-  example: "yournewkeyword (x > 5) { speak.say('Hello'); }"
+  example: "yournewkeyword (x above 5) { terminal.log('Hello'); }"
 }
 ```
 

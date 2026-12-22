@@ -73,7 +73,7 @@ export function completionContext(beforeCursor: string): CompletionContext {
     return { kind: "none" };
   }
 
-  const clause = /^\s*(?:use|share)\b(.*)$/.exec(beforeCursor);
+  const clause = /^\s*(?:importing|exporting)\b(.*)$/.exec(beforeCursor);
   if (!clause) {
     return { kind: "statement" };
   }
@@ -81,7 +81,7 @@ export function completionContext(beforeCursor: string): CompletionContext {
   if (/\bfrom\s*['"]?[^'"]*$/.test(rest)) {
     return { kind: "module" };
   }
-  if (!/^\s*use\b/.test(beforeCursor)) {
+  if (!/^\s*importing\b/.test(beforeCursor)) {
     return { kind: "statement" };
   }
   if (rest.includes("{") && !rest.includes("}")) {

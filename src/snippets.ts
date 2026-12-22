@@ -1,38 +1,41 @@
 export const KEYWORD_SNIPPETS: Record<string, string> = {
-  run: "run ${1:functionName}(${2:params}) {\n\t$0\n}",
-  whatever: "whatever (${1:condition}) {\n\t$0\n}",
-  since: "since (let ${1:i} = 0; ${1:i} less ${2:length}; ${1:i}++) {\n\t$0\n}",
-  when: "when (${1:condition}) {\n\t$0\n}",
-  fixed: "fixed ${1:name} = ${2:value};",
+  func: "func ${1:functionName}(${2:params}) {\n\t$0\n}",
+  incase: "incase (${1:condition}) {\n\t$0\n}",
+  foreach: "foreach (constant ${1:item} outof ${2:items}) {\n\t$0\n}",
+  whilst: "whilst (${1:condition}) {\n\t$0\n}",
+  switchon:
+    "switchon (${1:value}) {\n\tcase ${2:option}:\n\t\t$0\n\t\tbreakout;\n\tbydefault:\n}",
+  constant: "constant ${1:name} = ${2:value};",
   let: "let ${1:name} = ${2:value};",
-  share: "share { ${1:exports} };",
-  use: "use { ${1:imports} } from '${2:module}';",
-  test: "test {\n\t$0\n} grab (${1:error}) {\n\tspeak.scream(${1:error});\n}",
-  model:
-    "model ${1:ClassName} {\n\trun __init__(${2:params}) {\n\t\t$0\n\t}\n}",
-  later: "later (${1:params}) => {\n\t$0\n}",
+  exporting: "exporting { ${1:names} };",
+  importing: "importing { ${1:names} } from \"${2:module}\";",
+  trythis:
+    "trythis {\n\t$0\n} catchit (${1:error}) {\n\tterminal.error(${1:error});\n}",
+  classdef:
+    "classdef ${1:ClassName} {\n\tconstruct(${2:params}) {\n\t\t$0\n\t}\n}",
+  asyncly: "asyncly func ${1:functionName}(${2:params}) {\n\t$0\n}",
 };
 
 export const PATTERN_SNIPPETS = [
   {
     label: "observer-pattern",
     detail: "Observer Design Pattern",
-    documentation: "Creates a complete Observer pattern implementation",
+    documentation: "A class that notifies its observers",
     insertText:
-      "model ${1:Subject} {\n\trun __init__() {\n\t\tself.observers = [];\n\t}\n\n\trun addObserver(observer) {\n\t\tself.observers.push(observer);\n\t}\n\n\trun notifyObservers(data) {\n\t\tself.observers.forEach((observer) => observer.update(data));\n\t}\n}",
+      "classdef ${1:Subject} {\n\tobservers = [];\n\n\taddObserver(observer) {\n\t\tthisone.observers.push(observer);\n\t}\n\n\tnotifyObservers(data) {\n\t\tthisone.observers.forEach((observer) => observer.update(data));\n\t}\n}",
   },
   {
     label: "api-handler",
     detail: "API Request Handler",
-    documentation: "Creates a complete API request handler with error handling",
+    documentation: "A request handler with error handling",
     insertText:
-      "run later ${1:handleRequest}(request, response) {\n\ttest {\n\t\tfixed data = hold ${2:processRequest}(request);\n\t\tresponse.status(200).json({ success: yes, data });\n\t} grab (error) {\n\t\tspeak.scream('API error:', error);\n\t\tresponse.status(500).json({ success: no, error: 'Internal server error' });\n\t}\n}",
+      "asyncly func ${1:handleRequest}(request, response) {\n\ttrythis {\n\t\tconstant data = awaiting ${2:processRequest}(request);\n\t\tresponse.status(200).json({ success: truthy, data });\n\t} catchit (error) {\n\t\tterminal.error(\"API error:\", error);\n\t\tresponse.status(500).json({ success: falsy, error: \"Internal server error\" });\n\t}\n}",
   },
   {
     label: "event-handler",
     detail: "Event Handler Class",
-    documentation: "Creates a complete event handler with on/off/emit methods",
+    documentation: "A class with on, off, and emit methods",
     insertText:
-      "model ${1:EventHandler} {\n\trun __init__() {\n\t\tself.listeners = fresh dict();\n\t}\n\n\trun on(event, callback) {\n\t\twhatever (not self.listeners.has(event)) {\n\t\t\tself.listeners.set(event, []);\n\t\t}\n\t\tself.listeners.get(event).push(callback);\n\t}\n\n\trun off(event, callback) {\n\t\tfixed callbacks = self.listeners.get(event) ?? [];\n\t\tself.listeners.set(event, callbacks.filter((entry) => entry isnt callback));\n\t}\n\n\trun emit(event, data) {\n\t\t(self.listeners.get(event) ?? []).forEach((callback) => callback(data));\n\t}\n}",
+      "classdef ${1:EventHandler} {\n\tlisteners = anew Map();\n\n\ton(event, callback) {\n\t\tconstant callbacks = thisone.listeners.get(event) ?? [];\n\t\tthisone.listeners.set(event, [...callbacks, callback]);\n\t}\n\n\toff(event, callback) {\n\t\tconstant callbacks = thisone.listeners.get(event) ?? [];\n\t\tthisone.listeners.set(event, callbacks.filter((entry) => entry notequals callback));\n\t}\n\n\temit(event, data) {\n\t\t(thisone.listeners.get(event) ?? []).forEach((callback) => callback(data));\n\t}\n}",
   },
 ];

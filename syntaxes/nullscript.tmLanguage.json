@@ -23,9 +23,6 @@
           "include": "#numbers"
         },
         {
-          "include": "#console"
-        },
-        {
           "include": "#properties"
         },
         {
@@ -158,25 +155,11 @@
     },
     "regex": {
       "name": "string.regexp.nullscript",
-      "match": "(?<=^|[=(,:\\[!&|?{};]|\\b(?:return|is|isnt|and|or|not|what|case))\\s*/(?![/*])(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\[])+/[a-z]*"
+      "match": "(?<=^|[=(,:\\[!&|?{};]|\\b(?:return|equals|notequals|and|or|not|typename|case))\\s*/(?![/*])(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\[])+/[a-z]*"
     },
     "numbers": {
       "name": "constant.numeric.nullscript",
       "match": "(?<![\\w$])(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:\\d[\\d_]*(?:\\.[\\d_]*)?|\\.\\d[\\d_]*)(?:[eE][+-]?\\d+)?)n?\\b"
-    },
-    "console": {
-      "match": "(?<![\\w$.])(speak)\\s*(\\.)\\s*(say|yell|scream|whisper|peek|check|wipe|tally|resetcount|deepdir|dir|group|fold|ungroup|show|time|stoptimer|logtimer|backtrace)\\b",
-      "captures": {
-        "1": {
-          "name": "support.class.console.nullscript"
-        },
-        "2": {
-          "name": "punctuation.accessor.nullscript"
-        },
-        "3": {
-          "name": "support.function.console.nullscript"
-        }
-      }
     },
     "properties": {
       "match": "(?<!\\.)(\\?\\.|\\.)\\s*(?:(#?[a-zA-Z_$][\\w$]*)(?=\\s*\\()|(#?[a-zA-Z_$][\\w$]*))",
@@ -201,27 +184,24 @@
       }
     },
     "functions": {
-      "match": "\\b(run)\\b(?:\\s+(forever|shared|later|async)\\b)?(?:\\s+(forever|shared|later)\\b)?\\s*(\\*)?\\s*([a-zA-Z_$][\\w$]*)?(?=\\s*\\()",
+      "match": "\\b(?:(asyncly)\\s+)?(func)\\b\\s*(\\*)?\\s*([a-zA-Z_$][\\w$]*)?(?=\\s*\\([^;]*$)",
       "captures": {
         "1": {
-          "name": "storage.type.function.nullscript"
+          "name": "storage.modifier.async.nullscript"
         },
         "2": {
-          "name": "storage.modifier.nullscript"
+          "name": "storage.type.function.nullscript"
         },
         "3": {
-          "name": "storage.modifier.nullscript"
-        },
-        "4": {
           "name": "keyword.generator.asterisk.nullscript"
         },
-        "5": {
+        "4": {
           "name": "entity.name.function.nullscript"
         }
       }
     },
     "classes": {
-      "match": "\\b(model)\\s+([a-zA-Z_$][\\w$]*)(?:\\s+(inherits)\\s+([a-zA-Z_$][\\w$.]*))?",
+      "match": "\\b(classdef)\\s+([a-zA-Z_$][\\w$]*)(?:\\s+(extending)\\s+([a-zA-Z_$][\\w$.]*))?",
       "captures": {
         "1": {
           "name": "storage.type.class.nullscript"
@@ -241,43 +221,39 @@
       "patterns": [
         {
           "name": "keyword.control.nullscript",
-          "match": "\\b(whatever|otherwise|since|when|do|switch|case|stop|keepgoing|return|trigger|hold|pause|freeze|using|use|share|from|as)\\b|\\b(?:each|during|within)\\b(?=\\s*\\()|\\bbreakpoint\\b(?=\\s*(?:;|$))"
-        },
-        {
-          "name": "keyword.control.nullscript",
-          "match": "\\b(?:done|fallback)\\b(?=\\s*:)"
-        },
-        {
-          "name": "keyword.control.trycatch.nullscript",
-          "match": "\\b(test|attempt|atLast|atlast)\\b(?=\\s*\\{)|\\bgrab\\b(?=\\s*[({])"
+          "match": "\\b(incase|orelse|foreach|whilst|do|switchon|case|bydefault|breakout|continueon|return|throwout|trythis|catchit|finallydo|awaiting|yielding|debugnow|withscope|importing|exporting|from|as)\\b"
         },
         {
           "name": "storage.type.nullscript",
-          "match": "\\b(fixed|let|var|run|model)\\b"
+          "match": "\\b(constant|let|var|classdef)\\b|\\bfunc\\b(?=\\s*[\\w$*(].*[({]|\\s+\\w)"
         },
         {
           "name": "storage.modifier.nullscript",
-          "match": "\\b(forever|later|inherits|getter|setter)\\b|\\bshared\\b(?=\\s+[\\w$#])"
+          "match": "\\b(statically|asyncly|extending)\\b|\\b(?:getter|setter)\\b(?=\\s+[\\w$#\\[])"
+        },
+        {
+          "name": "entity.name.function.constructor.nullscript",
+          "match": "\\bconstruct\\b(?=\\s*\\()"
         },
         {
           "name": "keyword.operator.word.nullscript",
-          "match": "\\b(moreeq|lesseq|more|less|isnt|is|and|or|not|what|kind|inside|part|nothing|fresh|remove)\\b|(?<=[\\w$)\\]'\"`]\\s)\\b(?:above|below|atleast|atmost|isa|among)\\b(?=\\s*[^\\s=;,.)])|\\bkindof\\b(?=\\s+[\\w$'\"])"
+          "match": "\\b(and|or|not|anew|deleting|voiding)\\b|(?<=[\\w$)\\]'\"`]\\s)\\b(?:equals|notequals|above|below|atleast|atmost|isinstance|within|outof)\\b(?=\\s*[^\\s=;,.)])|\\btypename\\b(?=\\s+[\\w$'\"(])"
         },
         {
           "name": "constant.language.nullscript",
-          "match": "\\b(null|undefined|yes|no)\\b"
+          "match": "\\b(null|undefined|truthy|falsy)\\b"
         },
         {
           "name": "variable.language.nullscript",
-          "match": "\\b(self|parent|__init__)\\b"
+          "match": "\\b(thisone|superior)\\b"
+        },
+        {
+          "name": "support.class.console.nullscript",
+          "match": "\\bterminal\\b(?=\\s*\\.)"
         },
         {
           "name": "support.class.nullscript",
-          "match": "\\b(speak|thing|list|text|num|bool|clock|maths|json|pattern|fail|promise|dict|unique|weakdict|weakunique|symbol|proxy|reflect|intl|wasm)\\b"
-        },
-        {
-          "name": "support.function.nullscript",
-          "match": "\\b(toint|tofloat|isnan|isfinite|encodeurlpart|encodeurl|decodeurlpart|decodeurl|esc|unesc|runcode|delay|repeat|stopdelay|stoprepeat|pull|need)\\b"
+          "match": "\\b(Object|Array|String|Number|Boolean|Date|Math|JSON|RegExp|Error|TypeError|Promise|Map|Set|WeakMap|WeakSet|Symbol|Proxy|Reflect|Intl|URL|globalThis)\\b"
         }
       ]
     },

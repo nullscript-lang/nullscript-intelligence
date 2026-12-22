@@ -17,34 +17,32 @@ test("matches the compiler keyword table", () => {
 });
 
 test("grammar highlights every keyword and nothing invented", () => {
-  const { console: consoleRule, keywords } = read(
+  const { keywords } = read(
     "syntaxes/nullscript.tmLanguage.json",
   ).repository;
   const highlights = (text, word) =>
-    [consoleRule, ...keywords.patterns].some(({ match }) =>
-      new RegExp(match).exec(text)?.[0].endsWith(word),
+    keywords.patterns.some(({ match }) =>
+      new RegExp(match).exec(text)?.[0].includes(word),
     );
-  const suffixes = { done: ":", test: " {", atLast: " {", grab: " (",
-    attempt: " {",
-    atlast: " {",
-    fallback: ":",
-    each: " (",
-    during: " (",
-    within: " (",
-    shared: " x",
-    kindof: " x",
+  const positions = {
+    func: "func a(",
+    construct: "construct (",
+    getter: "getter a",
+    setter: "setter a",
+    typename: "typename a",
+    terminal: "terminal.log",
   };
-  const operators = ["above", "below", "atleast", "atmost", "isa", "among"];
-  for (const { nullscript, scope } of compilerKeywords) {
-    const text =
-      scope === "console"
-        ? `speak.${nullscript}`
-        : operators.includes(nullscript)
-          ? `a ${nullscript} b`
-          : `${nullscript}${suffixes[nullscript] ?? ""}`;
+  const operators = [
+    "equals", "notequals", "above", "below", "atleast", "atmost",
+    "isinstance", "within", "outof",
+  ];
+  for (const { nullscript } of compilerKeywords) {
+    const text = operators.includes(nullscript)
+      ? `a ${nullscript} b`
+      : (positions[nullscript] ?? nullscript);
     assert.ok(highlights(text, nullscript), nullscript);
   }
-  for (const word of ["isnot", "bring", "choose", "above", "shared", "test(", "show("]) {
+  for (const word of ["whatever", "speak", "above", "func(", "equals("]) {
     assert.ok(!highlights(word, word), word);
   }
 });

@@ -3,23 +3,7 @@ import { completionContext, isInsideTextOrComment } from "./context";
 import { KeywordCategory, KeywordMapping } from "./interface";
 import { KEYWORDS } from "./keywords";
 import { KEYWORD_SNIPPETS, PATTERN_SNIPPETS } from "./snippets";
-
-const CLOCK_METHODS = [
-  {
-    label: "now",
-    detail: "Get current timestamp",
-    documentation:
-      "Returns the current timestamp in milliseconds, equivalent to Date.now() in JavaScript.",
-    insertText: "now()",
-  },
-  {
-    label: "parse",
-    detail: "Parse date string",
-    documentation:
-      "Parses a date string and returns a timestamp, equivalent to Date.parse() in JavaScript.",
-    insertText: "parse(${1:dateString})",
-  },
-];
+import { TERMINAL_METHODS } from "./terminal";
 
 const NODE_MODULES = [
   { name: "node:fs", description: "File system operations" },
@@ -32,10 +16,8 @@ const NODE_MODULES = [
 const COMPLETION_KINDS: Partial<
   Record<KeywordCategory, vscode.CompletionItemKind>
 > = {
+  [KeywordCategory.CONSOLE]: vscode.CompletionItemKind.Class,
   [KeywordCategory.OPERATORS]: vscode.CompletionItemKind.Operator,
-  [KeywordCategory.GLOBAL_OBJECTS]: vscode.CompletionItemKind.Class,
-  [KeywordCategory.GLOBAL_FUNCTIONS]: vscode.CompletionItemKind.Function,
-  [KeywordCategory.TIMING]: vscode.CompletionItemKind.Function,
   [KeywordCategory.BOOLEAN]: vscode.CompletionItemKind.Value,
 };
 
@@ -75,42 +57,29 @@ export class NullScriptCompletionProvider
   }
 }
 
-function isConsoleMethod(keyword: KeywordMapping): boolean {
-  return (
-    keyword.category === KeywordCategory.CONSOLE &&
-    keyword.nullscript !== "speak"
-  );
-}
-
 function keywordCompletions(): vscode.CompletionItem[] {
-  return KEYWORDS.filter((keyword) => !isConsoleMethod(keyword)).map(
-    (keyword) => {
-      const completion = new vscode.CompletionItem(
-        keyword.nullscript,
-        COMPLETION_KINDS[keyword.category] ?? vscode.CompletionItemKind.Keyword,
-      );
-      completion.detail = keyword.description;
-      completion.documentation = keywordDocumentation(keyword);
-      const snippet = KEYWORD_SNIPPETS[keyword.nullscript];
-      if (snippet) {
-        completion.insertText = new vscode.SnippetString(snippet);
-      }
-      return completion;
-    },
-  );
+  return KEYWORDS.map((keyword) => {
+    const completion = new vscode.CompletionItem(
+      keyword.nullscript,
+      COMPLETION_KINDS[keyword.category] ?? vscode.CompletionItemKind.Keyword,
+    );
+    completion.detail = keyword.description;
+    completion.documentation = keywordDocumentation(keyword);
+    completion.filterText = `${keyword.nullscript} ${keyword.javascript}`;
+    const snippet = KEYWORD_SNIPPETS[keyword.nullscript];
+    if (snippet) {
+      completion.insertText = new vscode.SnippetString(snippet);
+    }
+    return completion;
+  });
 }
 
 function keywordDocumentation(keyword: KeywordMapping): vscode.MarkdownString {
-  const markdown = new vscode.MarkdownString(
-    `**JavaScript Equivalent:** \`${keyword.javascript}\`\n\n`,
-  );
-  if (keyword.syntax) {
-    markdown.appendCodeblock(keyword.syntax, "nullscript");
-  }
-  if (keyword.example) {
-    markdown.appendCodeblock(keyword.example, "nullscript");
-  }
-  return markdown;
+  return new vscode.MarkdownString(
+    `**JavaScript:** \`${keyword.javascript}\` (${keyword.hint})\n\n`,
+  )
+    .appendCodeblock(keyword.syntax, "nullscript")
+    .appendCodeblock(keyword.example, "nullscript");
 }
 
 function snippetCompletion(
@@ -143,25 +112,20 @@ function patternCompletions(): vscode.CompletionItem[] {
 function memberCompletions(
   object: string,
 ): vscode.CompletionItem[] | undefined {
-  if (object === "speak") {
-    return KEYWORDS.filter(isConsoleMethod).map((keyword) =>
-      snippetCompletion(
-        {
-          label: keyword.nullscript,
-          detail: keyword.description,
-          documentation: `Equivalent to \`console.${keyword.javascript}()\` in JavaScript.`,
-          insertText: `${keyword.nullscript}($1)`,
-        },
-        vscode.CompletionItemKind.Method,
-      ),
-    );
+  if (object !== "terminal") {
+    return undefined;
   }
-  if (object === "clock") {
-    return CLOCK_METHODS.map((method) =>
-      snippetCompletion(method, vscode.CompletionItemKind.Method),
-    );
-  }
-  return undefined;
+  return TERMINAL_METHODS.map(({ name, description }) =>
+    snippetCompletion(
+      {
+        label: name,
+        detail: description,
+        documentation: `Same as \`console.${name}()\` in JavaScript.`,
+        insertText: `${name}($1)`,
+      },
+      vscode.CompletionItemKind.Method,
+    ),
+  );
 }
 
 function moduleCompletions(insideQuotes: boolean): vscode.CompletionItem[] {

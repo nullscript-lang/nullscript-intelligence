@@ -32,7 +32,7 @@
 
 ### 🚀 **Smart Auto-Completion**
 - **Keyword suggestions** for all NullScript keywords and methods
-- **Context-aware completions** for `speak.` and `clock.` methods
+- **Context-aware completions** for `terminal.` methods
 - **Import assistance** with Node.js module suggestions
 - **Design pattern snippets** for common programming patterns
 
@@ -61,9 +61,9 @@ Create a new file with the `.ns` extension:
 
 ```nullscript
 // hello.ns
-run greet(name) {
-    speak.say(`Hello, ${name}!`);
-    speak.whisper("Welcome to NullScript!");
+func greet(name) {
+    terminal.log(`Hello, ${name}!`);
+    terminal.info("Welcome to NullScript!");
 }
 
 greet("World");
@@ -71,10 +71,10 @@ greet("World");
 
 ### 2. Experience the Intelligence
 
-- **Type `speak.`** - Get suggestions for every console method
-- **Type `clock.`** - Get suggestions for date methods (`now`, `parse`)
+- **Type `terminal.`** - Get suggestions for every console method
+- **Type a JavaScript word** - `const` suggests `constant`, `async` suggests `asyncly`
 - **Hover over keywords** - See detailed documentation with examples
-- **Use snippets** - Type `run`, `model`, `whatever`, etc. and press Tab
+- **Use snippets** - Type `func`, `classdef`, `incase`, etc. and press Tab
 
 
 Learn more at [nullscript.js.org](https://nullscript.js.org/guide/vscode-extension.html)
